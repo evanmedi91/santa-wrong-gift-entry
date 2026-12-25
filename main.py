@@ -1,17 +1,18 @@
-"""Miscellaneous, Every Box -- writes the entry text to /output/entry.txt."""
+# Santa's one-line excuse for the wrong gift.
 import os
+from pathlib import Path
 
-TEXT = "Ho ho hold on - the elves labeled every box 'miscellaneous' and the reindeer unionised the sleigh GPS."
-LIMIT = 160
-
+TEXT = 'I labeled every box "miscellaneous", even I was surprised, and I packed them.'
 
 def main():
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out, exist_ok=True)
-    assert 1 <= len(TEXT) <= LIMIT and TEXT.strip()
-    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(TEXT + "\n")
-
+    print(TEXT)
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if output_dir:
+        out_path = Path(output_dir) / "entry.txt"
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+    else:
+        out_path = Path(__file__).resolve().parent / "entry.txt"
+    out_path.write_text(TEXT + "\n", encoding="utf-8")
 
 if __name__ == "__main__":
     main()
